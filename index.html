@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#090909">
 <meta name="description" content="映像・音声ファイルをブラウザ上で変換できる無料ツール。ファイルは端末内で処理され、変換サーバーへアップロードされません。">
 <title>MEDIA CONVERTER — Video & Audio Tools</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%20-110%20368%20356%22%3E%3Cg%20fill%3D%22%23f0eee8%22%3E%3Cpath%20d%3D%22M0%20116%2055%2025Q63%2012%2071%2025L100%2073%20128%2025Q136%2012%20144%2025L172%2070%20160%2091%20137%2056%2099%20116H76L88%2096%2063%2056%2025%20116Z%22%2F%3E%3Cpath%20d%3D%22M154%20134%20232%202H258L180%20134Z%22%2F%3E%3Cpath%20d%3D%22M344%2020H287Q272%2020%20264%2034L247%2061Q241%2072%20248%2083L264%20105Q272%20116%20287%20116H344V94H289Q283%2094%20279%2088L269%2073Q266%2069%20270%2063L280%2047Q283%2042%20289%2042H344Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <style>
 :root{color-scheme:dark;--bg:#090909;--panel:#111;--line:#30302d;--muted:#92918b;--text:#e9e7e0;--white:#f0eee7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}button,select,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{max-width:940px;margin:auto;padding:28px 22px 64px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;padding-bottom:18px;font:11px Arial,sans-serif;letter-spacing:.22em;color:#bbb}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.3em;color:#85847e}.hero{padding:66px 0 48px}.hero h1{font-size:clamp(42px,8vw,76px);font-weight:400;line-height:1.03;letter-spacing:.015em;margin:17px 0}.hero p{font-size:13px;line-height:2;color:#999}.panel{border:1px solid var(--line);background:var(--panel);padding:22px;border-radius:3px;margin-bottom:14px}.section{font-size:11px;letter-spacing:.2em;color:#aaa;margin-bottom:17px}.drop{border:1px dashed #555;padding:42px 16px;text-align:center;background:#0d0d0d;transition:.2s}.drop.drag{border-color:#eee;background:#181818}.drop strong{font-size:15px;font-weight:400}.drop p{font:11px/1.8 Arial,sans-serif;color:#777}.fileline{display:none;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin-top:12px;background:#191919;border:1px solid #333;font:12px Arial,sans-serif}.fileline.show{display:flex}.filename{overflow-wrap:anywhere}.small{font:10px Arial,sans-serif;color:#888;margin-top:5px}.remove,.secondary{background:transparent;border:1px solid #555;color:#ccc;padding:9px 12px;font:10px Arial,sans-serif;letter-spacing:.08em}.tabs{display:flex;gap:20px;border-bottom:1px solid #292929;margin-bottom:15px}.tab{background:none;border:0;color:#777;padding:10px 2px;font:11px Arial,sans-serif;letter-spacing:.13em;border-bottom:1px solid transparent}.tab.active{color:#eee;border-color:#eee}.formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fmt{background:#151515;border:1px solid #353535;color:#eee;text-align:left;padding:13px 12px;min-height:60px}.fmt.active{border-color:#e0ddd4;background:#242320}.fmt b{font:14px Arial,sans-serif;letter-spacing:.05em}.fmt span{display:block;color:#777;font:10px Arial,sans-serif;margin-top:5px}.desc{font:12px/1.8 Arial,sans-serif;color:#999;margin:15px 0 0;min-height:42px}.field{margin:20px 0}.field label{display:block;font:10px Arial,sans-serif;color:#999;margin-bottom:9px}select{width:100%;background:#171717;border:1px solid #444;color:#eee;padding:12px;font:12px Arial,sans-serif}.primary{width:100%;border:0;background:var(--white);color:#111;padding:15px;font:600 11px Arial,sans-serif;letter-spacing:.16em}.primary:disabled{opacity:.35;cursor:not-allowed}.status{font:11px/1.8 Arial,sans-serif;color:#999;margin-top:13px;overflow-wrap:anywhere}.progress{height:2px;background:#333;margin-top:10px}.bar{height:100%;width:0;background:#eee;transition:width .2s}.download{display:none;text-decoration:none;text-align:center;margin-top:13px}.download.show{display:block}.noticegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.notice{border:1px solid #292929;padding:16px}.notice h3{font-size:12px;font-weight:400;margin:0 0 8px}.notice p{font:10px/1.8 Arial,sans-serif;color:#888;margin:0}.guide{margin-top:58px}.guide h2{font-size:26px;font-weight:400;margin:8px 0 20px}.guide-item{border-top:1px solid #292929;padding:16px 0}.guide-item summary{cursor:pointer;display:flex;justify-content:space-between;gap:14px;font:12px Arial,sans-serif;list-style:none}.guide-item summary::-webkit-details-marker{display:none}.guide-item summary:after{content:"＋";color:#888}.guide-item[open] summary:after{content:"－"}.guide-item p{font:12px/1.9 Arial,sans-serif;color:#999;margin:12px 0 0}.foot{border-top:1px solid #292929;padding-top:18px;margin-top:48px;display:flex;justify-content:space-between;gap:12px;font:9px Arial,sans-serif;letter-spacing:.14em;color:#666}.hidden{display:none!important}.warning{font:10px/1.8 Arial,sans-serif;color:#777;margin-top:12px}
@@ -103,12 +104,60 @@
 #formats.inactive, .tabs.inactive {opacity:.4;pointer-events:none}
 #trimError {color:#ffaaaa;font:12px/1.7 Arial,sans-serif;margin:10px 0}
 .trim input[aria-invalid="true"] {border-color:#e69a9a}
+
+/* v8 — editorial monochrome, no external assets */
+:root{--bg:#0b0b0b;--panel:#121212;--white:#f0eee8;--text:#f0eee8;--line:#686868}
+body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif}
+.wrap{max-width:960px}
+.top{gap:12px;letter-spacing:.15em;padding-bottom:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{display:inline-flex;width:32px;height:32px;flex:none;border:1px solid #777;border-radius:3px}
+.brand-mark svg{width:100%;height:100%}
+.local-label{text-align:right;line-height:1.5}
+.local-label:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c5c5c5;margin-right:7px;vertical-align:1px}
+.hero{padding:62px 0 42px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,8.5vw,82px);font-weight:400;letter-spacing:-.045em;line-height:.99;margin:20px 0 24px}
+.hero-period{color:#999}
+.hero p{line-height:1.95;margin-bottom:0}
+.eyebrow{letter-spacing:.24em}
+.panel{border-radius:6px}
+.section{display:flex;align-items:center;gap:12px;letter-spacing:.16em}
+.section:after{content:"";height:1px;background:#454545;flex:1}
+.drop{background:#101010;border-radius:4px}
+.fmt{background:#171717;border-radius:4px}
+.fmt.active,.preset button.active{background:#303030;border-color:#f0eee8}
+.fmt b{letter-spacing:.025em}
+.fmt span{letter-spacing:.08em}
+.preset button,.job,.notice{border-radius:4px}
+.preset button{font-weight:600}
+.primary{letter-spacing:.13em}
+.primary:not(:disabled):hover,.download.show:hover{background:#dcdad4}
+.trim input[type=text]{display:block;width:100%;min-height:46px;background:#171717;color:#eee;border:2px solid #666;border-radius:3px;padding:10px 12px;margin-top:6px;font:14px Arial,sans-serif}
+.trim input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.guide h2{letter-spacing:.025em}
+.guide-item summary span:first-child{font-weight:700;letter-spacing:.08em}
+.credit{color:#999;letter-spacing:.015em}
+@media(max-width:600px){
+ .top{gap:8px;font-size:9px;letter-spacing:.07em}
+ .brand{gap:6px}.brand-mark{width:27px;height:27px}
+ .local-label:before{width:5px;height:5px;margin-right:4px}
+ .hero{padding:42px 0 34px}
+ .hero h1{font-size:clamp(44px,13vw,66px);margin:18px 0 20px}
+ .eyebrow{letter-spacing:.19em}
+ .section{gap:9px;letter-spacing:.12em}
+}
+/* Compact geometric identity; no image requests or web fonts. */
+.brand-mark{width:58px;height:25px;border:0;border-radius:0}
+.brand-name,.local-label,.eyebrow,.section{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.brand-name{font-weight:600;letter-spacing:.07em}
+@media(max-width:600px){.brand-mark{width:42px;height:19px}.brand-name{font-size:9px;letter-spacing:.025em}.local-label{font-size:9px;letter-spacing:0}.top{gap:8px}}
+@media(max-width:360px){.brand-name{max-width:95px;line-height:1.35}.local-label{max-width:100px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="top"><span>M / C — MEDIA TOOLS</span><span>LOCAL PROCESSING / 001</span></header>
-<section class="hero"><div class="eyebrow">VIDEO &amp; AUDIO CONVERTER</div><h1>Media<br>Converter<span style="color:#666">.</span></h1><p>映像と音声を、必要なフォーマットへ。<br>シンプルに、そして安全に。</p></section>
+<header class="top"><span class="brand"><span class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 136"><g fill="#f0eee8"><path d="M0 116 55 25Q63 12 71 25L100 73 128 25Q136 12 144 25L172 70 160 91 137 56 99 116H76L88 96 63 56 25 116Z"/><path d="M154 134 232 2H258L180 134Z"/><path d="M344 20H287Q272 20 264 34L247 61Q241 72 248 83L264 105Q272 116 287 116H344V94H289Q283 94 279 88L269 73Q266 69 270 63L280 47Q283 42 289 42H344Z"/></g></svg></span><span class="brand-name">M/C — MEDIA CONVERTER</span></span><span class="local-label">LOCAL PROCESSING / 001</span></header>
+<section class="hero"><div class="eyebrow">VIDEO &amp; AUDIO CONVERTER</div><h1>Media<br>Converter<span class="hero-period">.</span></h1><p>映像と音声を、必要なフォーマットへ。<br>シンプルに、そして安全に。</p></section>
 
 <section class="panel">
 <div class="section">01 / SELECT FILE</div>
