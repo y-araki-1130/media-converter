@@ -32,7 +32,7 @@
 <div id="progresswrap" class="hidden"><div style="display:flex;justify-content:space-between" class="status"><span id="status">準備中...</span><span id="percent">0%</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
 <div class="status" id="message" aria-live="polite">ファイルを選択すると変換を開始できます。</div>
 <a class="primary download" id="download">DOWNLOAD FILE　↓</a>
-<div class="warning">※初回は変換エンジンを読み込むため、インターネット接続が必要です。大容量ファイルは端末のメモリによって変換できない場合があります。</div>
+<div class="warning">※初回は変換エンジン（約30MB前後）を読み込むため、安定したインターネット接続が必要です。大容量ファイルは端末のメモリによって変換できない場合があります。</div>
 </section>
 
 <div class="noticegrid">
@@ -76,8 +76,28 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.
 document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{guideTab=b.dataset.guide;document.querySelectorAll('[data-guide]').forEach(x=>x.classList.toggle('active',x===b));renderGuide()});
 function codecArgs(){if(tab==='audio'){const map={wav:['-c:a','pcm_s16le'],aiff:['-c:a','pcm_s16be'],aif:['-c:a','pcm_s16be'],flac:['-c:a','flac'],m4a:['-c:a','aac','-b:a','192k'],mp3:['-c:a','libmp3lame','-b:a','192k'],aac:['-c:a','aac','-b:a','192k'],ogg:['-c:a','libvorbis','-q:a','5']};return map[output]||map.mp3}
 const q=$('quality').value,v=['-c:v','libx264','-crf',q,'-preset','ultrafast','-pix_fmt','yuv420p'],a=['-c:a','aac','-b:a','192k'];const map={mp4:[...v,...a,'-movflags','+faststart'],mov:[...v,...a],mkv:[...v,...a],avi:['-c:v','mpeg4','-q:v','5','-c:a','mp3'],wmv:['-c:v','wmv2','-c:a','wmav2'],webm:['-c:v','libvpx','-crf','30','-b:v','0','-c:a','libvorbis'],mpg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2'],mpeg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2'],mts:['-c:v','mpeg2video','-c:a','mp2'],m2ts:['-c:v','mpeg2video','-c:a','mp2']};return map[output]||map.mp4}
-async function getEngine(){if(engine)return engine;$('status').textContent='変換エンジンを読み込み中...';const [{FFmpeg},{toBlobURL}]=await Promise.all([import('https://esm.sh/@ffmpeg/ffmpeg@0.12.10'),import('https://esm.sh/@ffmpeg/util@0.12.1')]);engine=new FFmpeg();engine.on('progress',({progress})=>{const p=Math.max(0,Math.min(99,Math.round(progress*100)));$('bar').style.width=p+'%';$('percent').textContent=p+'%'});const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';await engine.load({coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')});return engine}
-$('convert').onclick=async()=>{if(!selected||busy)return;busy=true;$('convert').disabled=true;$('progresswrap').classList.remove('hidden');$('bar').style.width='0%';$('percent').textContent='0%';$('download').classList.remove('show');let inName='input.'+(selected.name.split('.').pop()||'bin'),outName='converted.'+output;try{const ff=await getEngine();$('message').textContent='ファイルを端末内に読み込んでいます。';await ff.writeFile(inName,new Uint8Array(await selected.arrayBuffer()));$('status').textContent='変換中...';const code=await ff.exec(['-i',inName,...codecArgs(),outName]);if(code!==0)throw Error('変換できませんでした。入力ファイルまたはコーデックが非対応の可能性があります。');const data=await ff.readFile(outName);const types={mp4:'video/mp4',mov:'video/quicktime',avi:'video/x-msvideo',wmv:'video/x-ms-wmv',mkv:'video/x-matroska',webm:'video/webm',mts:'video/mp2t',m2ts:'video/mp2t',mpg:'video/mpeg',mpeg:'video/mpeg',wav:'audio/wav',aiff:'audio/aiff',aif:'audio/aiff',flac:'audio/flac',m4a:'audio/mp4',mp3:'audio/mpeg',aac:'audio/aac',ogg:'audio/ogg'};if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([data.buffer],{type:types[output]||'application/octet-stream'}));$('download').href=blobUrl;$('download').download=outName;$('download').classList.add('show');$('bar').style.width='100%';$('percent').textContent='100%';$('status').textContent='変換完了';$('message').textContent='変換が完了しました。ダウンロードしてください。';await ff.deleteFile(inName);await ff.deleteFile(outName)}catch(e){$('status').textContent='変換エラー';$('message').textContent='変換に失敗しました。形式・コーデックの非対応、メモリ不足などが考えられます。 '+String(e.message||e).slice(0,160)}finally{busy=false;$('convert').disabled=!selected}};
+async function getEngine(){
+  if(engine && engine.loaded) return engine;
+  if(engine && !engine.loaded){ try { engine.terminate(); } catch(_){} engine=null; }
+  $('status').textContent='変換エンジンを読み込み中...（初回は時間がかかります）';
+  $('message').textContent='FFmpeg本体とWebAssemblyを取得しています。画面を閉じずにお待ちください。';
+  const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+  const { toBlobURL } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js');
+  const ff = new FFmpeg();
+  ff.on('log', ({message}) => { $('status').textContent = message.slice(0,100); });
+  ff.on('progress', ({progress}) => {
+    const pct=Math.max(0,Math.min(99,Math.round(progress*100)));
+    $('bar').style.width=pct+'%'; $('percent').textContent=pct+'%';
+  });
+  const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+  const coreURL=await toBlobURL(base+'/ffmpeg-core.js','text/javascript');
+  const wasmURL=await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm');
+  await ff.load({coreURL,wasmURL});
+  if(!ff.loaded) throw new Error('FFmpegの初期化が完了しませんでした。ページを再読み込みして再試行してください。');
+  engine=ff;
+  return engine;
+}
+$('convert').onclick=async()=>{if(!selected||busy)return;busy=true;$('convert').disabled=true;$('progresswrap').classList.remove('hidden');$('bar').style.width='0%';$('percent').textContent='0%';$('download').classList.remove('show');let inName='input.'+(selected.name.split('.').pop()||'bin'),outName='converted.'+output;try{const ff=await getEngine();if(!ff.loaded)throw Error('変換エンジンが未ロードです。ページを再読み込みして再試行してください。');$('message').textContent='ファイルを端末内に読み込んでいます。';await ff.writeFile(inName,new Uint8Array(await selected.arrayBuffer()));$('status').textContent='変換中...';const code=await ff.exec(['-i',inName,...codecArgs(),outName]);if(code!==0)throw Error('変換できませんでした。入力ファイルまたはコーデックが非対応の可能性があります。');const data=await ff.readFile(outName);const types={mp4:'video/mp4',mov:'video/quicktime',avi:'video/x-msvideo',wmv:'video/x-ms-wmv',mkv:'video/x-matroska',webm:'video/webm',mts:'video/mp2t',m2ts:'video/mp2t',mpg:'video/mpeg',mpeg:'video/mpeg',wav:'audio/wav',aiff:'audio/aiff',aif:'audio/aiff',flac:'audio/flac',m4a:'audio/mp4',mp3:'audio/mpeg',aac:'audio/aac',ogg:'audio/ogg'};if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([data.buffer],{type:types[output]||'application/octet-stream'}));$('download').href=blobUrl;$('download').download=outName;$('download').classList.add('show');$('bar').style.width='100%';$('percent').textContent='100%';$('status').textContent='変換完了';$('message').textContent='変換が完了しました。ダウンロードしてください。';await ff.deleteFile(inName);await ff.deleteFile(outName)}catch(e){$('status').textContent='変換エラー';$('message').textContent='変換に失敗しました。形式・コーデックの非対応、メモリ不足などが考えられます。 '+String(e.message||e).slice(0,160)}finally{busy=false;$('convert').disabled=!selected}};
 renderFormats();renderGuide();
 </script>
 </body></html>
