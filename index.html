@@ -89,7 +89,7 @@ async function getEngine(){
     const pct=Math.max(0,Math.min(99,Math.round(progress*100)));
     $('bar').style.width=pct+'%'; $('percent').textContent=pct+'%';
   });
-  const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+  const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
   const coreURL=await toBlobURL(base+'/ffmpeg-core.js','text/javascript');
   const wasmURL=await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm');
 
