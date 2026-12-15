@@ -68,6 +68,31 @@
 .top{border-bottom:2px solid #444;color:#ccc;font-size:11px}.eyebrow{color:#b8b8b8;font-size:11px;font-weight:600}.hero h1{font-weight:500}.hero p{color:#c5c5c5;font-size:15px}.panel{border-width:2px;border-radius:5px;padding:24px}.section{font-size:12px;font-weight:700;color:#ddd}.drop{border:2px dashed #777;border-radius:4px}.drop strong{font-size:18px;font-weight:600}.drop p{color:#b8b8b8;font-size:12px}.fileline{border-color:#666;font-size:14px}.small{color:#bbb;font-size:12px}.remove,.secondary{border:2px solid #777;font-size:11px;color:#eee}.tabs{border-bottom:2px solid #444}.tab{font-size:13px;font-weight:600;color:#aaa;border-bottom-width:3px;min-height:44px}.tab.active{color:#fff}.fmt{position:relative;border:2px solid #555;border-radius:3px;min-height:72px}.fmt.active{border-color:#f0eee7;background:#30302d}.fmt.active:after{content:'✓';position:absolute;right:10px;top:9px;font:700 14px Arial,sans-serif;color:#fff}.fmt b{font-size:16px;font-weight:700}.fmt span{color:#bcbcbc;font-size:11px}.desc,.status,.guide-item p{color:#c5c5c5;font-size:13px}.settings{border:2px solid #555;border-radius:4px}.settings summary{font-size:12px;font-weight:700;align-items:center;min-height:32px}.settings summary span{color:#bbb;font-weight:400}.settings[open] summary{border-color:#555}.field label{font-size:12px;color:#ccc;font-weight:600}select{border:2px solid #666;border-radius:3px;font-size:14px;min-height:48px}.settings-note,.warning{color:#b8b8b8;font-size:12px}.primary,.download{font-size:13px;font-weight:700;min-height:54px;border-radius:3px}.primary:disabled{opacity:1;background:#333;color:#aaa;border:1px solid #555}.download:not(.show){display:none}.progress{height:6px;border-radius:3px;overflow:hidden;background:#444}.progress-step{font-size:11px;color:#aaa}.notice{border:1px solid #555}.notice h3{font-size:14px;font-weight:600}.notice p{font-size:12px;color:#bbb}.guide h2{font-weight:600}.guide-item{border-top:1px solid #555}.guide-item summary{font-size:13px;line-height:1.6;min-height:32px;align-items:center}.foot{border-top:2px solid #444;color:#aaa;font-size:11px;flex-wrap:wrap}.credit{text-align:center;padding:28px 0 4px;color:#ddd;font:14px/1.8 'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif}.credit-id{font:12px/1.8 Arial,sans-serif;color:#bbb}.socials{display:flex;justify-content:center;gap:12px;margin-top:10px}.socials a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #666;border-radius:3px;text-decoration:none;font:600 12px Arial,sans-serif;color:#eee}.socials a:hover,.fmt:hover,.remove:hover{border-color:#eee}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,.drop:focus-within{outline:2px solid #fff;outline-offset:3px}.drop input.hidden{display:block!important;position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 @media(max-width:600px){.panel{padding:17px 13px}.hero p{font-size:14px}.top{font-size:10px}.section{font-size:12px}.fmt{min-height:68px}.fmt b{font-size:16px}.desc{font-size:13px}.settings summary{font-size:11px;flex-wrap:wrap}.guide-item summary{font-size:12px}.progress-step{font-size:10px}.foot{font-size:10px}.credit{font-size:13px}}
 
+
+/* v4: stronger borders and mobile guide layout */
+:root{--line:#686868}
+.panel,.drop,.fmt,.settings,select{border-width:3px}
+.fmt,.settings{border-color:#686868}
+.fmt.active{border-color:#f0eee7}
+.drop{border-color:#888}
+.top,.foot,.tabs{border-bottom-color:#606060}
+.top,.tabs{border-bottom-width:3px}
+.foot{border-top:3px solid #606060}
+.notice,.fileline,.socials a,.primary:disabled{border-width:2px;border-color:#666}
+.remove,.secondary{border-width:3px}
+.guide-item{border-top:2px solid #606060}
+.guide-item summary{display:grid;grid-template-columns:5.5em minmax(0,1fr) 1.2em;gap:12px;align-items:start}
+.guide-item summary span:last-child{min-width:0;max-width:none;color:#bbb;line-break:strict;word-break:normal;overflow-wrap:anywhere}
+.guide-item summary:after{text-align:right}
+.guide-item p{line-break:strict;word-break:normal;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .guide-item summary{grid-template-columns:minmax(0,1fr) 1.2em;gap:5px 12px;font-size:14px;line-height:1.7}
+ .guide-item summary span:first-child{grid-column:1;grid-row:1;font-weight:700}
+ .guide-item summary span:last-child{grid-column:1;grid-row:2;text-align:left!important;max-width:none}
+ .guide-item summary:after{grid-column:2;grid-row:1}
+ .guide-item p{font-size:13px;line-height:1.85;margin-top:10px}
+}
+
 </style>
 </head>
 <body>
