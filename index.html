@@ -92,7 +92,17 @@ async function getEngine(){
   const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
   const coreURL=await toBlobURL(base+'/ffmpeg-core.js','text/javascript');
   const wasmURL=await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm');
-  await ff.load({coreURL,wasmURL});
+
+  // @ffmpeg/ffmpeg の Worker は CDN 上の worker.js を直接 new Worker()
+  // するとブラウザの same-origin 制約に阻まれるため、取得して Blob URL 化する。
+  const workerBase='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/';
+  const workerResponse=await fetch(workerBase+'worker.js');
+  if(!workerResponse.ok) throw new Error('FFmpeg Workerを取得できませんでした（HTTP '+workerResponse.status+'）。');
+  let workerSource=await workerResponse.text();
+  // worker.js 内の相対 import を CDN の絶対 URL に置き換える。
+  workerSource=workerSource.replace(/(["'])\.\/([^"'\s]+)\1/g, (_match, quote, path) => quote+workerBase+path+quote);
+  const classWorkerURL=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
+  await ff.load({coreURL,wasmURL,classWorkerURL});
   if(!ff.loaded) throw new Error('FFmpegの初期化が完了しませんでした。ページを再読み込みして再試行してください。');
   engine=ff;
   return engine;
