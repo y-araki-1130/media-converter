@@ -152,6 +152,26 @@ body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Se
 .brand-name{font-weight:600;letter-spacing:.07em}
 @media(max-width:600px){.brand-mark{width:42px;height:19px}.brand-name{font-size:9px;letter-spacing:.025em}.local-label{font-size:9px;letter-spacing:0}.top{gap:8px}}
 @media(max-width:360px){.brand-name{max-width:95px;line-height:1.35}.local-label{max-width:100px}}
+
+/* Usage notes: isolated styles, native disclosure, no additional scripts. */
+.usage-notes{margin:24px 0 18px;border:2px solid #606060;border-radius:4px;padding:0 16px;background:#101010}
+.usage-notes>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;list-style:none;color:#ddd;font:600 12px/1.6 Arial,sans-serif;letter-spacing:.06em}
+.usage-notes>summary::-webkit-details-marker{display:none}
+.usage-notes>summary:after{content:"＋";flex:none;color:#bbb}
+.usage-notes[open]>summary:after{content:"−"}
+.usage-notes>summary:focus-visible{outline:2px solid #eee;outline-offset:3px}
+.usage-notes-body{border-top:1px solid #606060;padding:8px 0 18px;color:#bbb;font-size:13px;line-height:1.85;overflow-wrap:anywhere;word-break:normal;line-break:strict}
+.usage-topic{border-bottom:1px solid #444;padding:0}
+.usage-topic>summary{display:grid;grid-template-columns:minmax(0,1fr) 1.2em;gap:4px 12px;align-items:start;list-style:none;cursor:pointer;padding:13px 0;min-height:48px}
+.usage-topic>summary::-webkit-details-marker{display:none}
+.usage-topic>summary:after{content:"＋";grid-column:2;grid-row:1;color:#bbb;text-align:right}
+.usage-topic[open]>summary:after{content:"−"}
+.usage-topic-title{grid-column:1;grid-row:1;font-weight:700;color:#eee;font-size:13px;letter-spacing:.04em}
+.usage-topic-overview{grid-column:1;grid-row:2;color:#bbb;font-size:12px}
+.usage-topic>ul{padding-bottom:8px}
+.usage-notes-body ul{padding-left:1.35em;margin:6px 0 12px}
+.usage-notes-body li+li{margin-top:6px}
+.usage-notes-body a{color:#ddd;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -197,8 +217,60 @@ body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Se
 
 <section class="guide"><div class="eyebrow">FORMAT GUIDE / REFERENCE 002</div><h2>拡張子について</h2>
 <div class="tabs"><button class="tab active" data-guide="video">VIDEO</button><button class="tab" data-guide="audio">AUDIO</button></div><div id="guide"></div></section>
+<details class="usage-notes">
+<summary>NOTES / 利用上の注意事項</summary>
+<div class="usage-notes-body">
+<details class="usage-topic">
+<summary><span class="usage-topic-title">01 / ファイル容量・利用上限</span><span class="usage-topic-overview">1ファイル約2GBの公称上限・500MiB以上の警告・一括変換時の負荷。</span></summary>
+<ul>
+<li>変換エンジン（FFmpeg.wasm）の公称入力上限は1ファイル約2GBです。これは変換成功を保証する容量ではありません。</li>
+<li>500MiB以上の入力ファイルには警告を表示します。小さいファイルでも、端末のメモリや出力形式によって失敗する場合があります。</li>
+<li>利用目安（実測値ではありません）：スマートフォンでは100MB程度まで、PCでは300MB程度までの素材からお試しください。長尺・4K・大容量素材は特に負荷が高くなります。</li>
+<li>ファイル数・変換回数・再生時間・解像度にサイト独自の固定上限は設けていません。ただしブラウザ、端末、コーデック、変換エンジン等の制約があります。</li>
+<li>一括変換は順次処理しますが、変換済みデータを保持するため、合計容量やZIP作成時のメモリ使用量にも注意してください。大容量の場合は分割して変換・保存してください。</li>
+</ul>
+</details>
+<details class="usage-topic">
+<summary><span class="usage-topic-title">02 / 動作環境・変換中の注意</span><span class="usage-topic-overview">通信環境・ブラウザの対応状況・変換中の画面ロックや発熱。</span></summary>
+<ul>
+<li>最新版のChrome、Safari、Edge等のWebAssembly対応ブラウザを推奨します。すべての端末・ブラウザでの動作を保証するものではありません。</li>
+<li>初回の変換エンジン取得には約30MB前後の通信が必要です。ZIP機能に使用する外部ライブラリの取得にも通信が必要です。安定した通信環境でご利用ください。完全なオフライン利用は保証されません。</li>
+<li>変換は端末のCPUで行います。専用GPU高速化やマルチスレッド版の変換エンジンは使用していません。発熱・電池消費・処理時間に注意してください。</li>
+<li>変換中はページを閉じたり再読み込みしたりせず、特にスマートフォンでは画面ロックや別アプリへの長時間の切り替えを避けてください。離脱警告が表示されない場合もあります。</li>
+<li>進捗率は目安です。読み込み・変換・出力処理に時間がかかる場合があります。途中再開や専用のキャンセル機能には対応していません。</li>
+</ul>
+</details>
+<details class="usage-topic">
+<summary><span class="usage-topic-title">03 / 画質・音質・対応形式</span><span class="usage-topic-overview">再エンコードによる品質変化・対応コーデック・素材情報の保持。</span></summary>
+<ul>
+<li>同じ拡張子でも内部コーデック等が異なるため、すべての素材を変換できるわけではありません。破損ファイルやDRM保護された素材等には対応できない場合があります。</li>
+<li>変換は原則として再エンコードを行います。無劣化・高速変換専用モードはありません。高品質設定や可逆圧縮形式への変換でも、失われた元の画質・音質は復元されません。</li>
+<li>WAV・AIFF出力は16bit PCMです。形式によっては一部の品質設定が適用されません。出力容量が元のファイルより増えることもあります。</li>
+<li>字幕・複数音声トラック・メタデータ・HDR・透過情報等が保持される保証はありません。重要な用途では出力結果を確認してください。</li>
+<li>プレビュー・再生時間・解像度の取得はブラウザが対応する素材に限られます。TRIMは単一ファイル選択時のみ利用可能で、切り出し位置には誤差が生じる場合があります。</li>
+</ul>
+</details>
+<details class="usage-topic">
+<summary><span class="usage-topic-title">04 / プライバシー・データの保存</span><span class="usage-topic-overview">端末内での処理・外部通信・変換結果の保存と安全性。</span></summary>
+<ul>
+<li>選択した素材本体は変換サーバーにアップロードせず、端末のブラウザ内で処理します。ただしサイトの配信や変換エンジン等の取得には外部サービスへの通信が発生します。</li>
+<li>変換結果は永続保存されません。ページを閉じる・再読み込みする前にダウンロードしてください。元の素材は別途保管してください。</li>
+<li>端末やブラウザ、外部ライブラリを含め、完全な安全性を保証するものではありません。機密性の高い素材は所属組織等の規則に従って取り扱ってください。</li>
+</ul>
+</details>
+<details class="usage-topic">
+<summary><span class="usage-topic-title">05 / サービスの利用について</span><span class="usage-topic-overview">無料・広告なしでの提供・利用可能な素材・サービスの継続性。</span></summary>
+<ul>
+<li>本サイトは無料・広告なし・登録不要の個人運営ツールです。変換回数や同時利用者数に独自の制限は設けていませんが、配信サービスや外部CDNの障害・制限等により利用できない場合があります。</li>
+<li>変換する権利を有する素材のみご利用ください。変換結果の品質、互換性、継続的な提供を保証するものではありません。</li>
+<li>重要な素材はバックアップを取り、変換後の映像・音声を確認してから使用してください。</li>
+</ul>
+</details>
+<p>技術仕様：<a href="https://ffmpegwasm.netlify.app/docs/faq/" target="_blank" rel="noopener noreferrer">FFmpeg.wasm FAQ ↗</a></p>
+</div>
+</details>
 <footer class="foot"><span>M / C — MEDIA CONVERTER</span><span>DESIGNED FOR CREATORS.</span></footer>
-<div class="credit">Created by Yuichiro Araki feat. ChatGPT<div class="credit-id">@y_araki_1130</div><nav class="socials" aria-label="製作者のSNS"><a href="https://x.com/y_araki_1130" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/y_araki_1130/" target="_blank" rel="noopener noreferrer">Instagram</a></nav></div>
+<div class="credit">Created by Yuichiro Araki &amp; GPT-6.2<div class="credit-id">@y_araki_1130</div><nav class="socials" aria-label="製作者のSNS"><a href="https://x.com/y_araki_1130" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/y_araki_1130/" target="_blank" rel="noopener noreferrer">Instagram</a></nav></div>
 </main>
 <script type="module">
 const $=id=>document.getElementById(id);
