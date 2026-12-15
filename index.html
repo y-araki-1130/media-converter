@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="映像・音声ファイルをブラウザ上で変換できる無料ツール。ファイルは端末内で処理され、変換サーバーへアップロードされません。">
+<title>MEDIA CONVERTER — Video & Audio Tools</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#111;--line:#30302d;--muted:#92918b;--text:#e9e7e0;--white:#f0eee7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}button,select,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{max-width:940px;margin:auto;padding:28px 22px 64px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;padding-bottom:18px;font:11px Arial,sans-serif;letter-spacing:.22em;color:#bbb}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.3em;color:#85847e}.hero{padding:66px 0 48px}.hero h1{font-size:clamp(42px,8vw,76px);font-weight:400;line-height:1.03;letter-spacing:.015em;margin:17px 0}.hero p{font-size:13px;line-height:2;color:#999}.panel{border:1px solid var(--line);background:var(--panel);padding:22px;border-radius:3px;margin-bottom:14px}.section{font-size:11px;letter-spacing:.2em;color:#aaa;margin-bottom:17px}.drop{border:1px dashed #555;padding:42px 16px;text-align:center;background:#0d0d0d;transition:.2s}.drop.drag{border-color:#eee;background:#181818}.drop strong{font-size:15px;font-weight:400}.drop p{font:11px/1.8 Arial,sans-serif;color:#777}.fileline{display:none;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin-top:12px;background:#191919;border:1px solid #333;font:12px Arial,sans-serif}.fileline.show{display:flex}.filename{overflow-wrap:anywhere}.small{font:10px Arial,sans-serif;color:#888;margin-top:5px}.remove,.secondary{background:transparent;border:1px solid #555;color:#ccc;padding:9px 12px;font:10px Arial,sans-serif;letter-spacing:.08em}.tabs{display:flex;gap:20px;border-bottom:1px solid #292929;margin-bottom:15px}.tab{background:none;border:0;color:#777;padding:10px 2px;font:11px Arial,sans-serif;letter-spacing:.13em;border-bottom:1px solid transparent}.tab.active{color:#eee;border-color:#eee}.formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fmt{background:#151515;border:1px solid #353535;color:#eee;text-align:left;padding:13px 12px;min-height:60px}.fmt.active{border-color:#e0ddd4;background:#242320}.fmt b{font:14px Arial,sans-serif;letter-spacing:.05em}.fmt span{display:block;color:#777;font:10px Arial,sans-serif;margin-top:5px}.desc{font:12px/1.8 Arial,sans-serif;color:#999;margin:15px 0 0;min-height:42px}.field{margin:20px 0}.field label{display:block;font:10px Arial,sans-serif;color:#999;margin-bottom:9px}select{width:100%;background:#171717;border:1px solid #444;color:#eee;padding:12px;font:12px Arial,sans-serif}.primary{width:100%;border:0;background:var(--white);color:#111;padding:15px;font:600 11px Arial,sans-serif;letter-spacing:.16em}.primary:disabled{opacity:.35;cursor:not-allowed}.status{font:11px/1.8 Arial,sans-serif;color:#999;margin-top:13px;overflow-wrap:anywhere}.progress{height:2px;background:#333;margin-top:10px}.bar{height:100%;width:0;background:#eee;transition:width .2s}.download{display:none;text-decoration:none;text-align:center;margin-top:13px}.download.show{display:block}.noticegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.notice{border:1px solid #292929;padding:16px}.notice h3{font-size:12px;font-weight:400;margin:0 0 8px}.notice p{font:10px/1.8 Arial,sans-serif;color:#888;margin:0}.guide{margin-top:58px}.guide h2{font-size:26px;font-weight:400;margin:8px 0 20px}.guide-item{border-top:1px solid #292929;padding:16px 0}.guide-item summary{cursor:pointer;display:flex;justify-content:space-between;gap:14px;font:12px Arial,sans-serif;list-style:none}.guide-item summary::-webkit-details-marker{display:none}.guide-item summary:after{content:"＋";color:#888}.guide-item[open] summary:after{content:"－"}.guide-item p{font:12px/1.9 Arial,sans-serif;color:#999;margin:12px 0 0}.foot{border-top:1px solid #292929;padding-top:18px;margin-top:48px;display:flex;justify-content:space-between;gap:12px;font:9px Arial,sans-serif;letter-spacing:.14em;color:#666}.hidden{display:none!important}.warning{font:10px/1.8 Arial,sans-serif;color:#777;margin-top:12px}
+@media(max-width:600px){.wrap{padding:20px 16px 45px}.hero{padding:48px 0 34px}.panel{padding:17px}.formats{grid-template-columns:repeat(2,minmax(0,1fr))}.noticegrid{grid-template-columns:1fr}.drop{padding:35px 12px}.foot{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><span>M / C — MEDIA TOOLS</span><span>LOCAL PROCESSING / 001</span></header>
+<section class="hero"><div class="eyebrow">VIDEO &amp; AUDIO CONVERTER</div><h1>Media<br>Converter<span style="color:#666">.</span></h1><p>映像と音声を、必要なフォーマットへ。<br>シンプルに、そして安全に。</p></section>
+
+<section class="panel">
+<div class="section">01 / SELECT FILE</div>
+<label class="drop" id="drop" for="file"><input id="file" type="file" class="hidden" accept="video/*,audio/*,.mp4,.mov,.avi,.wmv,.mkv,.webm,.mts,.m2ts,.mpg,.mpeg,.wav,.aiff,.aif,.flac,.m4a,.mp3,.aac,.ogg"><strong>＋　ファイルを選択</strong><p>または、ここにドラッグ＆ドロップ<br>VIDEO / AUDIO FILES</p></label>
+<div class="fileline" id="fileline"><div style="min-width:0"><div class="filename" id="filename"></div><div class="small" id="filesize"></div></div><button class="remove" id="remove">REMOVE ×</button></div>
+
+<div style="margin-top:29px"><div class="section">02 / OUTPUT FORMAT</div>
+<div class="tabs"><button class="tab active" data-tab="video">VIDEO</button><button class="tab" data-tab="audio">AUDIO</button></div>
+<div class="formats" id="formats"></div><p class="desc" id="formatdesc">出力したい形式を選択してください。</p>
+</div>
+<div class="field" id="qualityfield"><label for="quality">映像品質</label><select id="quality"><option value="23">標準（バランス重視）</option><option value="18">高画質（ファイルサイズ大）</option><option value="28">軽量（ファイルサイズ小）</option></select></div>
+<div class="section" style="margin-top:26px">03 / CONVERT</div>
+<button class="primary" id="convert" disabled>CONVERT FILE　→</button>
+<div id="progresswrap" class="hidden"><div style="display:flex;justify-content:space-between" class="status"><span id="status">準備中...</span><span id="percent">0%</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
+<div class="status" id="message" aria-live="polite">ファイルを選択すると変換を開始できます。</div>
+<a class="primary download" id="download">DOWNLOAD FILE　↓</a>
+<div class="warning">※初回は変換エンジンを読み込むため、インターネット接続が必要です。大容量ファイルは端末のメモリによって変換できない場合があります。</div>
+</section>
+
+<div class="noticegrid">
+<div class="notice"><h3>PRIVACY / 端末内処理</h3><p>選択したファイル本体は変換サーバーへ送信しません。ブラウザ内で変換します。変換エンジンの取得時には外部CDNへ接続します。</p></div>
+<div class="notice"><h3>NO ACCOUNT / 登録不要</h3><p>アカウント登録やログインなしで利用できます。変換したファイルはダウンロードして保存してください。</p></div>
+</div>
+
+<section class="guide"><div class="eyebrow">FORMAT GUIDE / REFERENCE 002</div><h2>拡張子について</h2>
+<div class="tabs"><button class="tab active" data-guide="video">VIDEO</button><button class="tab" data-guide="audio">AUDIO</button></div><div id="guide"></div></section>
+<footer class="foot"><span>M / C — MEDIA CONVERTER</span><span>DESIGNED FOR CREATORS.</span></footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const video=[
+['mp4','.mp4','最も汎用的な映像形式。SNSやYouTube、幅広い端末での再生に適しています。'],
+['mov','.mov','Apple QuickTime形式。MacやiPhone、映像編集のワークフローで広く利用されます。'],
+['avi','.avi','Windowsで普及した形式。古い映像資産や特定の編集環境で使われます。'],
+['wmv','.wmv','Microsoftの映像形式。Windows中心の環境で利用されてきた形式です。'],
+['mkv','.mkv','映像・音声・字幕などをまとめられる柔軟なコンテナ形式です。'],
+['webm','.webm','Web向けのオープン形式。ブラウザ再生やWebサイトへの埋め込みに適しています。'],
+['m2ts','.m2ts','Blu-rayやAVCHD系の映像素材などで利用される形式です。'],
+['mts','.mts','AVCHD対応ビデオカメラなどで使われる映像形式です。'],
+['mpg','.mpg','MPEG規格を利用した従来型の映像形式です。'],
+['mpeg','.mpeg','MPEG規格の映像ファイル。従来の映像機器やディスク関連で利用されます。']];
+const audio=[
+['wav','.wav','非圧縮の高音質形式。録音・編集・マスタリングなどに適しています。'],
+['aiff','.aiff','Apple系の非圧縮音声形式。WAVと同様に編集用途でよく使われます。'],
+['aif','.aif','AIFFの別拡張子。Mac系の音声制作環境などで利用されます。'],
+['flac','.flac','音質を劣化させずに圧縮できる可逆圧縮形式です。'],
+['m4a','.m4a','AACまたはALACなどを格納する音声コンテナ。用途によって圧縮方式が異なります。'],
+['mp3','.mp3','非常に普及した非可逆圧縮形式。共有や日常的な再生に適しています。'],
+['aac','.aac','高効率な非可逆圧縮方式。比較的小さな容量で良好な音質を実現します。'],
+['ogg','.ogg','オープンな音声コンテナ。Vorbisなどのコーデックと組み合わせて利用されます。']];
+let tab='video',guideTab='video',selected=null,output='mp4',engine=null,busy=false,blobUrl=null;
+function renderFormats(){const list=tab==='video'?video:audio;$('formats').innerHTML=list.map(([k,e])=>`<button class="fmt ${output===k?'active':''}" data-format="${k}"><b>${e}</b><span>${k.toUpperCase()}</span></button>`).join('');$('formats').querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>{output=b.dataset.format;renderFormats()});$('formatdesc').textContent=list.find(x=>x[0]===output)?.[2]||'';$('qualityfield').classList.toggle('hidden',tab==='audio')}
+function renderGuide(){const list=guideTab==='video'?video:audio;$('guide').innerHTML=list.map(([k,e,d])=>`<details class="guide-item"><summary><span>${e.toUpperCase()}</span><span style="color:#999;text-align:right">${d.split('。')[0]}</span></summary><p>${d}</p></details>`).join('')}
+function setFile(f){if(!f)return;selected=f;$('filename').textContent=f.name;$('filesize').textContent=(f.size/1048576).toFixed(2)+' MB · '+(f.type||'形式情報なし');$('fileline').classList.add('show');$('convert').disabled=false;const ext=f.name.split('.').pop().toLowerCase();tab=audio.some(x=>x[0]===ext)||f.type.startsWith('audio/')?'audio':'video';output=tab==='audio'?'mp3':'mp4';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));renderFormats();$('message').textContent='ファイルを受け付けました。出力形式を選んで変換してください。';$('download').classList.remove('show')}
+$('file').addEventListener('change',e=>setFile(e.target.files[0]));$('remove').onclick=()=>{selected=null;$('file').value='';$('fileline').classList.remove('show');$('convert').disabled=true;$('message').textContent='ファイルを選択すると変換を開始できます。';$('download').classList.remove('show')};
+$('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('drag')});$('drop').addEventListener('dragleave',()=>$('drop').classList.remove('drag'));$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('drag');setFile(e.dataTransfer.files[0])});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;output=tab==='video'?'mp4':'mp3';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));renderFormats()});
+document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{guideTab=b.dataset.guide;document.querySelectorAll('[data-guide]').forEach(x=>x.classList.toggle('active',x===b));renderGuide()});
+function codecArgs(){if(tab==='audio'){const map={wav:['-c:a','pcm_s16le'],aiff:['-c:a','pcm_s16be'],aif:['-c:a','pcm_s16be'],flac:['-c:a','flac'],m4a:['-c:a','aac','-b:a','192k'],mp3:['-c:a','libmp3lame','-b:a','192k'],aac:['-c:a','aac','-b:a','192k'],ogg:['-c:a','libvorbis','-q:a','5']};return map[output]||map.mp3}
+const q=$('quality').value,v=['-c:v','libx264','-crf',q,'-preset','ultrafast','-pix_fmt','yuv420p'],a=['-c:a','aac','-b:a','192k'];const map={mp4:[...v,...a,'-movflags','+faststart'],mov:[...v,...a],mkv:[...v,...a],avi:['-c:v','mpeg4','-q:v','5','-c:a','mp3'],wmv:['-c:v','wmv2','-c:a','wmav2'],webm:['-c:v','libvpx','-crf','30','-b:v','0','-c:a','libvorbis'],mpg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2'],mpeg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2'],mts:['-c:v','mpeg2video','-c:a','mp2'],m2ts:['-c:v','mpeg2video','-c:a','mp2']};return map[output]||map.mp4}
+async function getEngine(){if(engine)return engine;$('status').textContent='変換エンジンを読み込み中...';const [{FFmpeg},{toBlobURL}]=await Promise.all([import('https://esm.sh/@ffmpeg/ffmpeg@0.12.10'),import('https://esm.sh/@ffmpeg/util@0.12.1')]);engine=new FFmpeg();engine.on('progress',({progress})=>{const p=Math.max(0,Math.min(99,Math.round(progress*100)));$('bar').style.width=p+'%';$('percent').textContent=p+'%'});const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';await engine.load({coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')});return engine}
+$('convert').onclick=async()=>{if(!selected||busy)return;busy=true;$('convert').disabled=true;$('progresswrap').classList.remove('hidden');$('bar').style.width='0%';$('percent').textContent='0%';$('download').classList.remove('show');let inName='input.'+(selected.name.split('.').pop()||'bin'),outName='converted.'+output;try{const ff=await getEngine();$('message').textContent='ファイルを端末内に読み込んでいます。';await ff.writeFile(inName,new Uint8Array(await selected.arrayBuffer()));$('status').textContent='変換中...';const code=await ff.exec(['-i',inName,...codecArgs(),outName]);if(code!==0)throw Error('変換できませんでした。入力ファイルまたはコーデックが非対応の可能性があります。');const data=await ff.readFile(outName);const types={mp4:'video/mp4',mov:'video/quicktime',avi:'video/x-msvideo',wmv:'video/x-ms-wmv',mkv:'video/x-matroska',webm:'video/webm',mts:'video/mp2t',m2ts:'video/mp2t',mpg:'video/mpeg',mpeg:'video/mpeg',wav:'audio/wav',aiff:'audio/aiff',aif:'audio/aiff',flac:'audio/flac',m4a:'audio/mp4',mp3:'audio/mpeg',aac:'audio/aac',ogg:'audio/ogg'};if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([data.buffer],{type:types[output]||'application/octet-stream'}));$('download').href=blobUrl;$('download').download=outName;$('download').classList.add('show');$('bar').style.width='100%';$('percent').textContent='100%';$('status').textContent='変換完了';$('message').textContent='変換が完了しました。ダウンロードしてください。';await ff.deleteFile(inName);await ff.deleteFile(outName)}catch(e){$('status').textContent='変換エラー';$('message').textContent='変換に失敗しました。形式・コーデックの非対応、メモリ不足などが考えられます。 '+String(e.message||e).slice(0,160)}finally{busy=false;$('convert').disabled=!selected}};
+renderFormats();renderGuide();
+</script>
+</body></html>
