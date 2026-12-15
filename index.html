@@ -10,6 +10,58 @@
 :root{color-scheme:dark;--bg:#090909;--panel:#111;--line:#30302d;--muted:#92918b;--text:#e9e7e0;--white:#f0eee7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}button,select,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{max-width:940px;margin:auto;padding:28px 22px 64px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;padding-bottom:18px;font:11px Arial,sans-serif;letter-spacing:.22em;color:#bbb}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.3em;color:#85847e}.hero{padding:66px 0 48px}.hero h1{font-size:clamp(42px,8vw,76px);font-weight:400;line-height:1.03;letter-spacing:.015em;margin:17px 0}.hero p{font-size:13px;line-height:2;color:#999}.panel{border:1px solid var(--line);background:var(--panel);padding:22px;border-radius:3px;margin-bottom:14px}.section{font-size:11px;letter-spacing:.2em;color:#aaa;margin-bottom:17px}.drop{border:1px dashed #555;padding:42px 16px;text-align:center;background:#0d0d0d;transition:.2s}.drop.drag{border-color:#eee;background:#181818}.drop strong{font-size:15px;font-weight:400}.drop p{font:11px/1.8 Arial,sans-serif;color:#777}.fileline{display:none;align-items:center;justify-content:space-between;gap:12px;padding:13px;margin-top:12px;background:#191919;border:1px solid #333;font:12px Arial,sans-serif}.fileline.show{display:flex}.filename{overflow-wrap:anywhere}.small{font:10px Arial,sans-serif;color:#888;margin-top:5px}.remove,.secondary{background:transparent;border:1px solid #555;color:#ccc;padding:9px 12px;font:10px Arial,sans-serif;letter-spacing:.08em}.tabs{display:flex;gap:20px;border-bottom:1px solid #292929;margin-bottom:15px}.tab{background:none;border:0;color:#777;padding:10px 2px;font:11px Arial,sans-serif;letter-spacing:.13em;border-bottom:1px solid transparent}.tab.active{color:#eee;border-color:#eee}.formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fmt{background:#151515;border:1px solid #353535;color:#eee;text-align:left;padding:13px 12px;min-height:60px}.fmt.active{border-color:#e0ddd4;background:#242320}.fmt b{font:14px Arial,sans-serif;letter-spacing:.05em}.fmt span{display:block;color:#777;font:10px Arial,sans-serif;margin-top:5px}.desc{font:12px/1.8 Arial,sans-serif;color:#999;margin:15px 0 0;min-height:42px}.field{margin:20px 0}.field label{display:block;font:10px Arial,sans-serif;color:#999;margin-bottom:9px}select{width:100%;background:#171717;border:1px solid #444;color:#eee;padding:12px;font:12px Arial,sans-serif}.primary{width:100%;border:0;background:var(--white);color:#111;padding:15px;font:600 11px Arial,sans-serif;letter-spacing:.16em}.primary:disabled{opacity:.35;cursor:not-allowed}.status{font:11px/1.8 Arial,sans-serif;color:#999;margin-top:13px;overflow-wrap:anywhere}.progress{height:2px;background:#333;margin-top:10px}.bar{height:100%;width:0;background:#eee;transition:width .2s}.download{display:none;text-decoration:none;text-align:center;margin-top:13px}.download.show{display:block}.noticegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.notice{border:1px solid #292929;padding:16px}.notice h3{font-size:12px;font-weight:400;margin:0 0 8px}.notice p{font:10px/1.8 Arial,sans-serif;color:#888;margin:0}.guide{margin-top:58px}.guide h2{font-size:26px;font-weight:400;margin:8px 0 20px}.guide-item{border-top:1px solid #292929;padding:16px 0}.guide-item summary{cursor:pointer;display:flex;justify-content:space-between;gap:14px;font:12px Arial,sans-serif;list-style:none}.guide-item summary::-webkit-details-marker{display:none}.guide-item summary:after{content:"＋";color:#888}.guide-item[open] summary:after{content:"－"}.guide-item p{font:12px/1.9 Arial,sans-serif;color:#999;margin:12px 0 0}.foot{border-top:1px solid #292929;padding-top:18px;margin-top:48px;display:flex;justify-content:space-between;gap:12px;font:9px Arial,sans-serif;letter-spacing:.14em;color:#666}.hidden{display:none!important}.warning{font:10px/1.8 Arial,sans-serif;color:#777;margin-top:12px}
 @media(max-width:600px){.wrap{padding:20px 16px 45px}.hero{padding:48px 0 34px}.panel{padding:17px}.formats{grid-template-columns:repeat(2,minmax(0,1fr))}.noticegrid{grid-template-columns:1fr}.drop{padding:35px 12px}.foot{flex-direction:column}}
+
+.settings{margin:22px 0 25px;border:1px solid #30302d;padding:14px 15px}
+.settings summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font:10px Arial,sans-serif;letter-spacing:.12em;color:#ddd}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary span{color:#888;letter-spacing:0}
+.settings[open] summary{padding-bottom:12px;border-bottom:1px solid #292929}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.settings .field{margin:15px 0 4px}
+.settings-note{font:10px/1.7 Arial,sans-serif;color:#777;margin:12px 0 0}
+.progress-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px}
+.progress-step{border-top:2px solid #333;padding-top:7px;font:9px/1.5 Arial,sans-serif;color:#666}
+.progress-step.active{border-color:#eee;color:#eee}
+.progress-step.done{border-color:#888;color:#aaa}
+.primary,.download{min-height:48px;display:flex;align-items:center;justify-content:center}
+.drop,.fmt,.tab,.remove,select,.settings summary{touch-action:manipulation}
+.drop{display:block;cursor:pointer}
+.drop strong{display:block}
+.fmt{min-height:64px}
+@media(max-width:600px){
+  .wrap{padding:17px 14px 38px}
+  .top{font-size:9px;letter-spacing:.12em}
+  .hero{padding:39px 0 29px}
+  .hero h1{font-size:clamp(43px,13vw,62px)}
+  .hero p{font-size:12px}
+  .panel{padding:15px 13px}
+  .section{font-size:10px;margin-bottom:13px}
+  .drop{padding:32px 12px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+  .drop p{margin-bottom:0}
+  .formats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .fmt{min-height:62px;padding:12px 10px}
+  .fmt b{font-size:13px}
+  .tabs{gap:24px}
+  .tab{padding:13px 3px;min-width:58px}
+  .desc{min-height:0;margin:12px 0 0;font-size:11px}
+  .settings{padding:13px 11px}
+  .settings-grid{grid-template-columns:1fr;gap:0}
+  .settings .field{margin:13px 0 2px}
+  select{min-height:46px}
+  .primary,.download{min-height:52px;font-size:11px}
+  .fileline{align-items:flex-start}
+  .remove{min-height:40px;flex-shrink:0}
+  .noticegrid{grid-template-columns:1fr;gap:8px}
+  .notice{padding:14px}
+  .guide{margin-top:43px}
+  .guide h2{font-size:23px}
+  .guide-item summary{font-size:11px;line-height:1.6}
+  .guide-item summary span:last-child{max-width:68%}
+  .foot{flex-direction:column;font-size:9px}
+  .progress-steps{gap:3px}
+  .progress-step{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -26,7 +78,17 @@
 <div class="tabs"><button class="tab active" data-tab="video">VIDEO</button><button class="tab" data-tab="audio">AUDIO</button></div>
 <div class="formats" id="formats"></div><p class="desc" id="formatdesc">出力したい形式を選択してください。</p>
 </div>
-<div class="field" id="qualityfield"><label for="quality">映像品質</label><select id="quality"><option value="23">標準（バランス重視）</option><option value="18">高画質（ファイルサイズ大）</option><option value="28">軽量（ファイルサイズ小）</option></select></div>
+<details class="settings" id="settings">
+  <summary>ADVANCED SETTINGS <span>画質・音質を調整 ＋</span></summary>
+  <div class="settings-grid">
+    <div class="field" id="qualityfield"><label for="quality">映像品質</label><select id="quality"><option value="23">標準（バランス重視）</option><option value="18">高画質（容量大）</option><option value="28">軽量（容量小）</option></select></div>
+    <div class="field" id="vbitratefield"><label for="vbitrate">映像ビットレート</label><select id="vbitrate"><option value="auto">自動（品質優先）</option><option value="2500k">2.5 Mbps</option><option value="5000k">5 Mbps</option><option value="8000k">8 Mbps</option><option value="12000k">12 Mbps</option></select></div>
+    <div class="field" id="abitratefield"><label for="abitrate">音声ビットレート</label><select id="abitrate"><option value="128k">128 kbps</option><option value="192k" selected>192 kbps（標準）</option><option value="256k">256 kbps</option><option value="320k">320 kbps</option></select></div>
+    <div class="field" id="sampleratefield"><label for="samplerate">サンプリングレート</label><select id="samplerate"><option value="44100">44.1 kHz</option><option value="48000" selected>48 kHz</option><option value="96000">96 kHz</option></select></div>
+    <div class="field" id="channelfield"><label for="channels">チャンネル</label><select id="channels"><option value="0">元の設定を維持</option><option value="1">モノラル</option><option value="2">ステレオ</option></select></div>
+  </div>
+  <p class="settings-note">形式やコーデックによって、一部の設定は適用されない場合があります。</p>
+</details>
 <div class="section" style="margin-top:26px">03 / CONVERT</div>
 <button class="primary" id="convert" disabled>CONVERT FILE　→</button>
 <div id="progresswrap" class="hidden"><div style="display:flex;justify-content:space-between" class="status"><span id="status">準備中...</span><span id="percent">0%</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
@@ -67,15 +129,46 @@ const audio=[
 ['aac','.aac','高効率な非可逆圧縮方式。比較的小さな容量で良好な音質を実現します。'],
 ['ogg','.ogg','オープンな音声コンテナ。Vorbisなどのコーデックと組み合わせて利用されます。']];
 let tab='video',guideTab='video',selected=null,output='mp4',engine=null,busy=false,blobUrl=null;
-function renderFormats(){const list=tab==='video'?video:audio;$('formats').innerHTML=list.map(([k,e])=>`<button class="fmt ${output===k?'active':''}" data-format="${k}"><b>${e}</b><span>${k.toUpperCase()}</span></button>`).join('');$('formats').querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>{output=b.dataset.format;renderFormats()});$('formatdesc').textContent=list.find(x=>x[0]===output)?.[2]||'';$('qualityfield').classList.toggle('hidden',tab==='audio')}
+function renderFormats(){const list=tab==='video'?video:audio;$('formats').innerHTML=list.map(([k,e])=>`<button class="fmt ${output===k?'active':''}" data-format="${k}"><b>${e}</b><span>${k.toUpperCase()}</span></button>`).join('');$('formats').querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>{output=b.dataset.format;renderFormats()});$('formatdesc').textContent=list.find(x=>x[0]===output)?.[2]||'';$('qualityfield').classList.toggle('hidden',tab==='audio');
+$('vbitratefield').classList.toggle('hidden',tab==='audio');
+$('abitratefield').classList.toggle('hidden',output==='wav'||output==='aiff'||output==='aif'||output==='flac');
+$('sampleratefield').classList.toggle('hidden',false);
+$('channelfield').classList.toggle('hidden',false)}
 function renderGuide(){const list=guideTab==='video'?video:audio;$('guide').innerHTML=list.map(([k,e,d])=>`<details class="guide-item"><summary><span>${e.toUpperCase()}</span><span style="color:#999;text-align:right">${d.split('。')[0]}</span></summary><p>${d}</p></details>`).join('')}
 function setFile(f){if(!f)return;selected=f;$('filename').textContent=f.name;$('filesize').textContent=(f.size/1048576).toFixed(2)+' MB · '+(f.type||'形式情報なし');$('fileline').classList.add('show');$('convert').disabled=false;const ext=f.name.split('.').pop().toLowerCase();tab=audio.some(x=>x[0]===ext)||f.type.startsWith('audio/')?'audio':'video';output=tab==='audio'?'mp3':'mp4';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));renderFormats();$('message').textContent='ファイルを受け付けました。出力形式を選んで変換してください。';$('download').classList.remove('show')}
 $('file').addEventListener('change',e=>setFile(e.target.files[0]));$('remove').onclick=()=>{selected=null;$('file').value='';$('fileline').classList.remove('show');$('convert').disabled=true;$('message').textContent='ファイルを選択すると変換を開始できます。';$('download').classList.remove('show')};
 $('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('drag')});$('drop').addEventListener('dragleave',()=>$('drop').classList.remove('drag'));$('drop').addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('drag');setFile(e.dataTransfer.files[0])});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;output=tab==='video'?'mp4':'mp3';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));renderFormats()});
 document.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{guideTab=b.dataset.guide;document.querySelectorAll('[data-guide]').forEach(x=>x.classList.toggle('active',x===b));renderGuide()});
-function codecArgs(){if(tab==='audio'){const map={wav:['-c:a','pcm_s16le'],aiff:['-c:a','pcm_s16be'],aif:['-c:a','pcm_s16be'],flac:['-c:a','flac'],m4a:['-c:a','aac','-b:a','192k'],mp3:['-c:a','libmp3lame','-b:a','192k'],aac:['-c:a','aac','-b:a','192k'],ogg:['-c:a','libvorbis','-q:a','5']};return map[output]||map.mp3}
-const q=$('quality').value,v=['-c:v','libx264','-crf',q,'-preset','ultrafast','-pix_fmt','yuv420p'],a=['-c:a','aac','-b:a','192k'];const map={mp4:[...v,...a,'-movflags','+faststart'],mov:[...v,...a],mkv:[...v,...a],avi:['-c:v','mpeg4','-q:v','5','-c:a','mp3'],wmv:['-c:v','wmv2','-c:a','wmav2'],webm:['-c:v','libvpx','-crf','30','-b:v','0','-c:a','libvorbis'],mpg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2'],mpeg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2'],mts:['-c:v','mpeg2video','-c:a','mp2'],m2ts:['-c:v','mpeg2video','-c:a','mp2']};return map[output]||map.mp4}
+function codecArgs(){
+  const audioRate=$('abitrate').value, sampleRate=$('samplerate').value, channels=$('channels').value;
+  const audioCommon=['-ar',sampleRate];
+  if(channels!=='0')audioCommon.push('-ac',channels);
+  if(tab==='audio'){
+    const map={
+      wav:['-c:a','pcm_s16le'],aiff:['-c:a','pcm_s16be'],aif:['-c:a','pcm_s16be'],
+      flac:['-c:a','flac'],m4a:['-c:a','aac','-b:a',audioRate],
+      mp3:['-c:a','libmp3lame','-b:a',audioRate],aac:['-c:a','aac','-b:a',audioRate],
+      ogg:['-c:a','libvorbis','-q:a','5']
+    };
+    return [...(map[output]||map.mp3),...audioCommon];
+  }
+  const q=$('quality').value, videoRate=$('vbitrate').value;
+  const v=['-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p'];
+  if(videoRate==='auto')v.push('-crf',q);else v.push('-b:v',videoRate,'-maxrate',videoRate,'-bufsize',String(parseInt(videoRate,10)*2)+'k');
+  const a=['-c:a','aac','-b:a',audioRate,...audioCommon];
+  const map={
+    mp4:[...v,...a,'-movflags','+faststart'],mov:[...v,...a],mkv:[...v,...a],
+    avi:['-c:v','mpeg4','-q:v','5','-c:a','mp3','-b:a',audioRate],
+    wmv:['-c:v','wmv2','-c:a','wmav2','-b:a',audioRate],
+    webm:['-c:v','libvpx','-crf','30','-b:v','0','-c:a','libvorbis'],
+    mpg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2','-b:a',audioRate],
+    mpeg:['-c:v','mpeg2video','-q:v','5','-c:a','mp2','-b:a',audioRate],
+    mts:['-c:v','mpeg2video','-c:a','mp2','-b:a',audioRate],
+    m2ts:['-c:v','mpeg2video','-c:a','mp2','-b:a',audioRate]
+  };
+  return map[output]||[...v,...a];
+}
 async function getEngine(){
   if(engine && engine.loaded) return engine;
   if(engine && !engine.loaded){ try { engine.terminate(); } catch(_){} engine=null; }
@@ -84,7 +177,7 @@ async function getEngine(){
   const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
   const { toBlobURL } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js');
   const ff = new FFmpeg();
-  ff.on('log', ({message}) => { $('status').textContent = message.slice(0,100); });
+  ff.on('log', ({message}) => { if(message && /frame=|size=|time=/.test(message)) $('status').textContent='映像・音声を変換中...'; });
   ff.on('progress', ({progress}) => {
     const pct=Math.max(0,Math.min(99,Math.round(progress*100)));
     $('bar').style.width=pct+'%'; $('percent').textContent=pct+'%';
@@ -107,7 +200,34 @@ async function getEngine(){
   engine=ff;
   return engine;
 }
-$('convert').onclick=async()=>{if(!selected||busy)return;busy=true;$('convert').disabled=true;$('progresswrap').classList.remove('hidden');$('bar').style.width='0%';$('percent').textContent='0%';$('download').classList.remove('show');let inName='input.'+(selected.name.split('.').pop()||'bin'),outName='converted.'+output;try{const ff=await getEngine();if(!ff.loaded)throw Error('変換エンジンが未ロードです。ページを再読み込みして再試行してください。');$('message').textContent='ファイルを端末内に読み込んでいます。';await ff.writeFile(inName,new Uint8Array(await selected.arrayBuffer()));$('status').textContent='変換中...';const code=await ff.exec(['-i',inName,...codecArgs(),outName]);if(code!==0)throw Error('変換できませんでした。入力ファイルまたはコーデックが非対応の可能性があります。');const data=await ff.readFile(outName);const types={mp4:'video/mp4',mov:'video/quicktime',avi:'video/x-msvideo',wmv:'video/x-ms-wmv',mkv:'video/x-matroska',webm:'video/webm',mts:'video/mp2t',m2ts:'video/mp2t',mpg:'video/mpeg',mpeg:'video/mpeg',wav:'audio/wav',aiff:'audio/aiff',aif:'audio/aiff',flac:'audio/flac',m4a:'audio/mp4',mp3:'audio/mpeg',aac:'audio/aac',ogg:'audio/ogg'};if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(new Blob([data.buffer],{type:types[output]||'application/octet-stream'}));$('download').href=blobUrl;$('download').download=outName;$('download').classList.add('show');$('bar').style.width='100%';$('percent').textContent='100%';$('status').textContent='変換完了';$('message').textContent='変換が完了しました。ダウンロードしてください。';await ff.deleteFile(inName);await ff.deleteFile(outName)}catch(e){$('status').textContent='変換エラー';$('message').textContent='変換に失敗しました。形式・コーデックの非対応、メモリ不足などが考えられます。 '+String(e.message||e).slice(0,160)}finally{busy=false;$('convert').disabled=!selected}};
+$('convert').onclick=async()=>{
+ if(!selected||busy)return;
+ busy=true;$('convert').disabled=true;$('progresswrap').classList.remove('hidden');
+ $('bar').style.width='0%';$('percent').textContent='0%';$('download').classList.remove('show');
+ const inName='input.'+(selected.name.split('.').pop()||'bin'),outName='converted.'+output;
+ try{
+  $('status').textContent='変換エンジンを準備中...';$('message').textContent='初回は変換エンジンの読み込みに時間がかかります。';
+  const ff=await getEngine();
+  if(!ff.loaded)throw Error('変換エンジンが未ロードです。ページを再読み込みしてください。');
+  $('status').textContent='ファイルを読み込み中...';$('message').textContent='ファイルを端末内に読み込んでいます。';
+  await ff.writeFile(inName,new Uint8Array(await selected.arrayBuffer()));
+  $('status').textContent='変換中...';$('message').textContent='ファイルを変換しています。画面を閉じずにお待ちください。';
+  $('bar').style.width='1%';$('percent').textContent='1%';
+  const code=await ff.exec(['-i',inName,...codecArgs(),outName]);
+  if(code!==0)throw Error('変換できませんでした。入力ファイルまたは出力設定が非対応の可能性があります。');
+  $('status').textContent='ファイルを書き出し中...';$('message').textContent='変換データを準備しています。';
+  const data=await ff.readFile(outName);
+  const types={mp4:'video/mp4',mov:'video/quicktime',avi:'video/x-msvideo',wmv:'video/x-ms-wmv',mkv:'video/x-matroska',webm:'video/webm',mts:'video/mp2t',m2ts:'video/mp2t',mpg:'video/mpeg',mpeg:'video/mpeg',wav:'audio/wav',aiff:'audio/aiff',aif:'audio/aiff',flac:'audio/flac',m4a:'audio/mp4',mp3:'audio/mpeg',aac:'audio/aac',ogg:'audio/ogg'};
+  if(blobUrl)URL.revokeObjectURL(blobUrl);
+  blobUrl=URL.createObjectURL(new Blob([data.buffer],{type:types[output]||'application/octet-stream'}));
+  $('download').href=blobUrl;$('download').download=outName;$('download').classList.add('show');
+  $('bar').style.width='100%';$('percent').textContent='100%';$('status').textContent='変換完了';$('message').textContent='変換が完了しました。ダウンロードしてください。';
+  await ff.deleteFile(inName);await ff.deleteFile(outName);
+ }catch(e){
+  $('status').textContent='変換エラー';
+  $('message').textContent='変換に失敗しました。形式・設定の非対応、メモリ不足などが考えられます。 '+String(e.message||e).slice(0,160);
+ }finally{busy=false;$('convert').disabled=!selected;}
+}
 renderFormats();renderGuide();
 </script>
 </body></html>
